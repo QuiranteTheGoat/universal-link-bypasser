@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Universal Link Bypasser — Preview</title>
+<style>
+:root{--bg:#08090d;--panel:#111218;--panel2:#171820;--line:#292a35;--red:#f20b35;--red2:#a90025;--muted:#a5a6b2;--white:#f7f7fb;--green:#20c77a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 5%,#3b0715 0,transparent 35%),linear-gradient(135deg,#08090d,#0d0d13 55%,#13070c);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:78px;border-bottom:1px solid #29202a;background:#0a0a0edb;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:21px;letter-spacing:-.6px}
+.logo{width:43px;height:43px;border:5px solid var(--red);border-right-color:transparent;border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:0;transform:rotate(-25deg);box-shadow:0 0 24px #f20b3540}
+.brand em{font-style:normal;color:var(--red)}
+nav{display:flex;gap:9px}
+nav button{border:0;background:transparent;color:#c2c2ce;padding:11px 17px;border-radius:25px;font:inherit;cursor:pointer}
+nav button.active,nav button:hover{background:#a90025;color:white}
+main{max-width:1180px;margin:44px auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:center;margin-bottom:26px}
+.eyebrow{color:#ff4564;text-transform:uppercase;letter-spacing:2.4px;font-size:11px;font-weight:800}
+.hero h1{font-size:clamp(36px,5vw,61px);line-height:1.02;letter-spacing:-2.5px;margin:10px 0 14px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#c1c1cc;font-size:17px;max-width:590px;margin:0}
+.hero-art{height:190px;border-radius:24px;border:1px solid #5d1426;background:linear-gradient(135deg,#190911,#0c0c12 65%);display:grid;place-items:center;overflow:hidden;position:relative}
+.chain{font-size:100px;color:#fa123d;text-shadow:0 0 35px #f20b3570;transform:rotate(-35deg)}
+.hero-art:after{content:"";position:absolute;width:240px;height:100px;border:1px solid #a90025;border-radius:50%;transform:rotate(-35deg)}
+.layout{display:grid;grid-template-columns:1.7fr .8fr;gap:20px}
+.panel{background:linear-gradient(145deg,#15161d,#0e0f14);border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:0 15px 45px #0005}
+.panel h2{font-size:19px;margin:0 0 18px;display:flex;gap:11px;align-items:center}
+.ico{color:var(--red);font-size:23px}
+.inputrow{display:flex;gap:12px}
+.url{flex:1;min-width:0;background:#0b0c11;border:1px solid #3b3c48;border-radius:12px;color:white;padding:15px 16px;font:inherit;outline:none}
+.url:focus{border-color:var(--red);box-shadow:0 0 0 3px #f20b3520}
+.primary{background:linear-gradient(135deg,#fa123d,#b90028);border:1px solid #ff3156;border-radius:12px;color:white;padding:0 23px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 22px #f20b3525}
+.primary:hover{filter:brightness(1.12)}
+.label{font-size:13px;color:#e8e8ee;font-weight:750;margin:19px 0 9px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:1px solid #383944;background:#101116;border-radius:13px;padding:14px;display:flex;gap:11px;cursor:pointer;align-items:flex-start}
+.mode.selected{border:1.5px solid var(--red);background:linear-gradient(120deg,#2b0b15,#111116)}
+.mode input{accent-color:var(--red);margin-top:4px}
+.mode b{display:block;font-size:14px}
+.mode small{color:var(--muted);display:block;font-size:12px;margin-top:4px}
+.status{margin-top:16px;border:1px solid #343540;background:#0c0d12;border-radius:12px;padding:14px;color:#c4c4ce;font-size:13px;display:none}
+.status.show{display:block}
+.status strong{color:white}
+.side{display:flex;flex-direction:column;gap:17px}
+.toggleline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{width:46px;height:26px;border:0;border-radius:20px;background:#4b4c57;padding:3px;cursor:pointer}
+.switch:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:white;transition:.2s}
+.switch.on{background:#159d62}
+.switch.on:after{transform:translateX(20px)}
+.hint{color:var(--muted);font-size:12px;margin:10px 0 0}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:17px 8px;text-align:center}
+.site{font-size:12px;color:#ddd}
+.siteicon{width:39px;height:39px;border-radius:12px;margin:0 auto 6px;background:#22232d;display:grid;place-items:center;font-weight:900;font-size:19px;color:#ff5a2e}
+.site:nth-child(4) .siteicon{color:white}
+.site:nth-child(5) .siteicon{color:#6c91ff}
+.features{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#101116;border-radius:16px;overflow:hidden}
+.feature{padding:18px;display:flex;gap:12px;border-right:1px solid #2b2c35}
+.feature:last-child{border:0}
+.feature strong{display:block;font-size:13px}
+.feature small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.feature span{font-size:22px;color:var(--red)}
+footer{text-align:center;color:#8d8e99;font-size:12px;padding:25px}
+.notice{color:#aeb0bc;font-size:11px;margin-top:14px;line-height:1.55}
+.hidden{display:none!important}
+@media(max-width:800px){
+header{height:66px;padding:0 17px}
+.brand{font-size:16px}
+.logo{width:35px;height:35px;border-width:4px}
+nav button{padding:8px;font-size:12px}
+main{margin:28px auto;padding:0 15px}
+.hero{grid-template-columns:1fr}
+.hero-art{display:none}
+.hero h1{font-size:42px}
+.layout{grid-template-columns:1fr}
+.panel{padding:18px}
+.inputrow{flex-direction:column}
+.primary{padding:14px}
+.modes{grid-template-columns:1fr}
+.features{grid-template-columns:1fr 1fr}
+.feature{border-bottom:1px solid #2b2c35}
+.feature:nth-child(2){border-right:0}
+.feature:nth-child(3),.feature:nth-child(4){border-bottom:0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="logo">Q</div>
+<div>Universal Link <em>Bypasser</em></div>
+</div>
+<nav>
+<button class="active" id="homeNav">⌂ Home</button>
+<button id="settingsNav">⚙ Settings</button>
+<button id="aboutNav">ⓘ About</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">BYPASS · UNBLOCK · ACCESS</div>
+<h1>Universal Link<br><span>Bypasser</span></h1>
+<p>A cleaner way to navigate supported link redirects and reach your destination.</p>
+</div>
+<div class="hero-art"><div class="chain">↪</div></div>
+</section>
+
+<div class="layout">
+<section class="panel">
+<h2><span class="ico">↗</span> Enter Your Link</h2>
+<div class="inputrow">
+<input class="url" id="linkInput" type="url" placeholder="Paste your link here..." autocomplete="url">
+<button class="primary" id="startBtn">▶ &nbsp;Open Link</button>
+</div>
+<div class="inputrow" style="margin-top:10px">
+<button class="mode" type="button" id="analyzeBtn" style="flex:1;justify-content:center;color:#fff">⌕ Analyze link</button>
+<button class="mode" type="button" id="copyBtn" style="flex:1;justify-content:center;color:#fff">▣ Copy link</button>
+</div>
+<div class="status" id="analysisBox" role="status"></div>
+<div class="label">⚡ &nbsp;Choose Mode</div>
+<div class="modes">
+<label class="mode selected" id="autoCard">
+<input type="radio" name="mode" value="auto" checked>
+<span><b>Auto Bypass</b><small>Follow ordinary redirects and wait for supported free-flow steps.</small></span>
+</label>
+<label class="mode" id="manualCard">
+<input type="radio" name="mode" value="manual">
+<span><b>Manual Verification</b><small>Pause so you can complete CAPTCHA or other human checks.</small></span>
+</label>
+</div>
+<div class="status" id="status" role="status"></div>
+<p class="notice">This preview navigates to the supplied page; it does not defeat CAPTCHA, paywalls, access controls, or provider anti-bot checks. Some providers require their own page to be used directly.</p>
+</section>
+
+<aside class="side">
+<section class="panel">
+<div class="toggleline">
+<h2 style="margin:0"><span class="ico">◈</span> Ad Hider</h2>
+<button class="switch on" id="adSwitch" aria-label="Toggle in-app ad hider"></button>
+</div>
+<p class="hint" id="adHint">Hide promotional elements inside this website preview.</p>
+<p class="notice">Hiding ads on other websites requires a browser extension or an integrated browser with appropriate permissions.</p>
+</section>
+
+<section class="panel">
+<h2><span class="ico">ϟ</span> Supported Sites</h2>
+<div class="sites">
+<div class="site"><div class="siteicon">L</div>LootLabs</div>
+<div class="site"><div class="siteicon">↗</div>Linkvertise</div>
+<div class="site"><div class="siteicon">H</div>LinkHub</div>
+<div class="site"><div class="siteicon">◉</div>GitHub</div>
+<div class="site"><div class="siteicon">A</div>AnyLinks</div>
+</div>
+<p class="notice">Provider support depends on each site's permitted access and redirect behavior.</p>
+</section>
+</aside>
+</div>
+
+<section class="panel" style="margin-top:20px" id="howPanel">
+<h2><span class="ico">⌘</span> How It Works</h2>
+<div class="features" style="margin-top:0">
+<div class="feature"><span>1</span><div><strong>Parse the URL</strong><small>Validate the address and identify its hostname.</small></div></div>
+<div class="feature"><span>2</span><div><strong>Choose an adapter</strong><small>Use a known provider handler or the generic navigation fallback.</small></div></div>
+<div class="feature"><span>3</span><div><strong>Follow permitted steps</strong><small>Wait for ordinary redirects; pause for user-required checks.</small></div></div>
+<div class="feature"><span>4</span><div><strong>Open destination</strong><small>Navigate to the final address made available by the provider.</small></div></div>
+</div>
+<p class="notice">The included source code documents this flow and reports what it can detect. This browser-only prototype does not inspect cross-origin pages or extract hidden destinations.</p>
+</section>
+
+<section class="features">
+<div class="feature"><span>➤</span><div><strong>Simple navigation</strong><small>Open the destination flow easily.</small></div></div>
+<div class="feature"><span>⬡</span><div><strong>Human verification</strong><small>You remain in control of checks.</small></div></div>
+<div class="feature"><span>▣</span><div><strong>Mobile friendly</strong><small>Responsive phone and desktop layout.</small></div></div>
+<div class="feature"><span>◈</span><div><strong>Cleaner interface</strong><small>Optional in-app promo hiding.</small></div></div>
+</section>
+
+<footer>Universal Link Bypasser · Functional navigation prototype v0.3 · Made for everyone ♥</footer>
+</main>
+
+<script>
+/*
+ Universal Link Bypasser — functional browser-side navigation helper
+ 1. Validate and normalize an HTTP(S) URL.
+ 2. Detect a known provider by hostname (informational only).
+ 3. Classify likely destination type from URL path/extension.
+ 4. Open the submitted URL; the browser/provider handles ordinary redirects.
+ 5. User completes any CAPTCHA, login, key gate, or required free step on the provider.
+ Browser same-origin rules prevent this page from reading arbitrary provider pages,
+ extracting hidden destinations, or controlling their verification flows.
+*/
+
+const input = document.getElementById('linkInput');
+const statusBox = document.getElementById('status');
+const analysisBox = document.getElementById('analysisBox');
+const startButton = document.getElementById('startBtn');
+const modeCards = {
+  auto: document.getElementById('autoCard'),
+  manual: document.getElementById('manualCard')
+};
+
+const HISTORY_KEY = 'ulb_recent_links_v1';
+
+const providerAdapters = [
+  {
+    name:'LootLabs',
+    matches: h => h === 'loot-link.com' || h.endsWith('.loot-link.com') || h.includes('lootlabs')
+  },
+  {
+    name:'Linkvertise',
+    matches: h => h === 'linkvertise.com' || h.endsWith('.linkvertise.com')
+  },
+  {
+    name:'LinkHub',
+    matches: h => h.includes('linkhub')
+  },
+  {
+    name:'GitHub',
+    matches: h => h === 'github.com' || h.endsWith('.github.com') || h === 'githubusercontent.com' || h.endsWith('.githubusercontent.com')
+  },
+  {
+    name:'AnyLinks',
+    matches: h => h.includes('anylinks')
+  }
+];
+
+function showStatus(title, message, kind='info') {
+  statusBox.className = 'status show';
+  statusBox.replaceChildren();
+
+  const strong = document.createElement('strong');
+  strong.textContent = title + ' ';
+
+  statusBox.append(strong, document.createTextNode(message));
+
+  statusBox.style.borderColor =
+    kind === 'error' ? '#a92b43' :
+    kind === 'success' ? '#187c54' :
+    '#343540';
+}
+
+function parseHttpUrl(raw) {
+  let url;
+
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error('Enter a complete URL, including https://');
+  }
+
+  if (!['https:', 'http:'].includes(url.protocol)) {
+    throw new Error('Only HTTP and HTTPS links are supported.');
+  }
+
+  if (!url.hostname || !url.hostname.includes('.')) {
+    throw new Error('The link does not contain a valid hostname.');
+  }
+
+  if (url.username || url.password) {
+    throw new Error('Links containing embedded login credentials are not accepted.');
+  }
+
+  return url;
+}
+
+function detectProvider(url) {
+  return providerAdapters.find(
+    adapter => adapter.matches(url.hostname.toLowerCase())
+  )?.name || 'Unknown provider';
+}
+
+function classifyDestination(url) {
+  const path = url.pathname.toLowerCase();
+  const ext = path.match(/\.([a-z0-9]{1,8})$/)?.[1] || '';
+  const query = (url.search + ' ' + url.hash).toLowerCase();
+
+  if (['apk','xapk','apks'].includes(ext)) return 'Android app download';
+  if (['lua','luau','txt','js','py','json','sh'].includes(ext)) return 'Script or text file';
+  if (['zip','rar','7z','tar','gz'].includes(ext)) return 'Archive download';
+  if (['pdf','doc','docx','ppt','pptx','xls','xlsx'].includes(ext)) return 'Document';
+  if (['png','jpg','jpeg','gif','webp','svg'].includes(ext)) return 'Image';
+  if (/(key|token|license|redeem)/.test(path + query)) return 'Possible key or token page';
+  if (/(download|file|attachment)/.test(path + query)) return 'Possible download page';
+
+  return 'Website or redirect page';
+}
+
+function setMode(value) {
+  Object.entries(modeCards).forEach(([key, card]) => {
+    card.classList.toggle('selected', key === value);
+  });
+}
+
+document.querySelectorAll('input[name="mode"]').forEach(radio => {
+  radio.addEventListener('change', () => setMode(radio.value));
+});
+
+function getHistory() {
+  try {
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    return Array.isArray(data) ? data.slice(0,8) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(url, provider, type) {
+  const items = getHistory().filter(item => item.url !== url.href);
+
+  items.unshift({
+    url:url.href,
+    provider,
+    type,
+    time:Date.now()
+  });
+
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0,8)));
+  } catch {}
+
+  renderHistory();
+}
+
+function renderHistory() {
+  const target = document.getElementById('historyList');
+  const items = getHistory();
+
+  target.replaceChildren();
+
+  if (!items.length) {
+    target.textContent = 'Your recently opened links will appear here on this device.';
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement('div');
+
+    row.style.cssText =
+      'display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #292a35;flex-wrap:wrap';
+
+    const info = document.createElement('div');
+    info.style.cssText = 'min-width:0;flex:1';
+
+    const title = document.createElement('strong');
+    title.style.cssText = 'display:block;color:#eee;font-size:12px';
+    title.textContent = item.provider + ' · ' + item.type;
+
+    const urlText = document.createElement('small');
+    urlText.style.cssText = 'display:block;overflow-wrap:anywhere;color:#999';
+    urlText.textContent = item.url;
+
+    info.append(title,urlText);
+
+    const open = document.createElement('button');
+    open.className = 'mode';
+    open.type = 'button';
+    open.textContent = 'Open';
+    open.style.color = '#fff';
+
+    open.addEventListener('click', () => {
+      input.value = item.url;
+      openUrl(item.url, true);
+    });
+
+    row.append(info,open);
+    target.append(row);
+  });
+}
+
+function analyzeCurrent() {
+  const raw = input.value.trim();
+
+  if (!raw) {
+    analysisBox.className = 'status show';
+    analysisBox.textContent = 'Paste a link to analyze it.';
+    return null;
+  }
+
+  try {
+    const url = parseHttpUrl(raw);
+    const provider = detectProvider(url);
+    const type = classifyDestination(url);
+
+    analysisBox.className = 'status show';
+    analysisBox.replaceChildren();
+
+    const lines = [
+      ['Provider: ', provider],
+      ['Likely destination: ', type],
+      ['Host: ', url.hostname],
+      ['Protocol: ', url.protocol.replace(':','').toUpperCase()]
+    ];
+
+    lines.forEach(([label,value]) => {
+      const line = document.createElement('div');
+      const b = document.createElement('strong');
+
+      b.textContent = label;
+      line.append(b,document.createTextNode(value));
+      analysisBox.append(line);
+    });
+
+    return {url,provider,type};
+
+  } catch (error) {
+    analysisBox.className = 'status show';
+    analysisBox.textContent = 'Invalid link: ' + error.message;
+    return null;
+  }
+}
+
+function openUrl(raw, fromHistory=false) {
+  let url;
+
+  try {
+    url = parseHttpUrl(raw);
+  } catch (error) {
+    showStatus('Invalid link.', error.message, 'error');
+    return;
+  }
+
+  const provider = detectProvider(url);
+  const type = classifyDestination(url);
+  const mode = document.querySelector('input[name="mode"]:checked')?.value || 'auto';
+
+  const note = mode === 'manual'
+    ? 'Manual mode: complete any provider CAPTCHA or required human step yourself.'
+    : 'Auto mode: the browser will follow ordinary HTTP redirects. Any provider-required human or access step remains in the provider page.';
+
+  const opened = window.open(url.href, '_blank', 'noopener,noreferrer');
+
+  if (!opened) {
+    showStatus(
+      'Pop-up blocked.',
+      'Allow pop-ups for this page, or use the link shown in the analysis panel.',
+      'error'
+    );
+    return;
+  }
+
+  if (!fromHistory) {
+    saveHistory(url,provider,type);
+  }
+
+  showStatus(
+    provider + ' detected.',
+    type + '. ' + note + ' Opened the submitted URL in a new tab.',
+    'success'
+  );
+}
+
+startButton.addEventListener('click', () => {
+  const raw = input.value.trim();
+
+  if (!raw) {
+    showStatus('Missing link.','Paste a link before continuing.','error');
+    input.focus();
+    return;
+  }
+
+  openUrl(raw);
+});
+
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter') startButton.click();
+});
+
+document.getElementById('analyzeBtn').addEventListener('click', analyzeCurrent);
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const raw = input.value.trim();
+
+  if (!raw) {
+    showStatus('Nothing to copy.','Paste a link first.','error');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(raw);
+    showStatus('Copied.','The submitted link is on your clipboard.','success');
+  } catch {
+    input.select();
+    showStatus('Select and copy.','Clipboard access is unavailable in this browser.');
+  }
+});
+
+document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(HISTORY_KEY);
+  } catch {}
+
+  renderHistory();
+  showStatus('History cleared.','Recent links were removed from this browser.');
+});
+
+const adSwitch = document.getElementById('adSwitch');
+
+adSwitch.addEventListener('click', () => {
+  adSwitch.classList.toggle('on');
+
+  document.getElementById('adHint').textContent =
+    adSwitch.classList.contains('on')
+      ? 'In-page promotional hiding is enabled for this prototype.'
+      : 'In-page promotional hiding is turned off.';
+});
+
+document.getElementById('settingsNav').addEventListener('click', () => {
+  document.getElementById('adSwitch').scrollIntoView({
+    behavior:'smooth',block:'center'}));
+document.getElementById('aboutNav').addEventListener('click',()=>document.getElementById('howPanel').scrollIntoView({behavior:'smooth',block:'center'}));
+document.getElementById('homeNav').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+renderHistory();
+</script>
+</body></html>
