@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Contact Universal Link Bypasser support and get assistance.">
+
+  <title>Contact Support | Universal Link Bypasser</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px;
+      background: #101010;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      color: #ff4545;
+    }
+
+    .card {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    a {
+      color: #ff6565;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #chat {
+      height: 320px;
+      overflow-y: auto;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .message {
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      max-width: 90%;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .bot {
+      background: #292929;
+      margin-right: auto;
+    }
+
+    .user {
+      background: #762626;
+      margin-left: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #222;
+      color: white;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ff4545;
+    }
+
+    button {
+      background: #e53939;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .note {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #e0a52b;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #333;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Contact Support</h1>
+
+  <p>
+    Welcome to Universal Link Bypasser support.
+    If you need help, have questions, or want to report
+    a problem, you can contact us below.
+  </p>
+
+  <!-- EMAIL SUPPORT -->
+
+  <section class="card">
+
+    <h2>Email Support</h2>
+
+    <p>
+      For questions, reports, suggestions, or assistance,
+      contact our support email:
+    </p>
+
+    <p>
+      <a href="mailto:weizvreon@gmail.com">
+        weizvreon@gmail.com
+      </a>
+    </p>
+
+    <p class="note">
+      Tap the email address to open your email application.
+    </p>
+
+  </section>
+
+  <!-- AI CUSTOMER SERVICE -->
+
+  <section class="card">
+
+    <h2>AI Customer Service</h2>
+
+    <p>
+      Ask our customer service assistant questions about
+      Universal Link Bypasser, website features, supported
+      links, and troubleshooting.
+    </p>
+
+    <div id="chat" aria-live="polite">
+
+      <div class="message bot">
+        Hello! Welcome to Universal Link Bypasser support.
+
+        I'm your customer service assistant. How can I help you today?
+      </div>
+
+    </div>
+
+    <form id="chatForm" class="chat-input">
+
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Ask a question..."
+        autocomplete="off"
+        maxlength="1000"
+        required
+      >
+
+      <button id="sendButton" type="submit">
+        Send
+      </button>
+
+    </form>
+
+    <p class="note" id="status">
+      <span class="online-dot"></span>
+      AI service is not connected yet.
+    </p>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms of Service</a>
+    </p>
+
+    <p class="note">
+      © 2026 Universal Link Bypasser. All rights reserved.
+    </p>
+
+  </footer>
+
+</div>
+
+<script>
+
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+  const status = document.getElementById("status");
+  const sendButton = document.getElementById("sendButton");
+
+  function addMessage(message, type) {
+
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+    div.textContent = message;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+
+  }
+
+  form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    sendButton.disabled = true;
+
+    status.textContent = "Connecting to customer service...";
+
+    try {
+
+      const response = await fetch("/api/chat", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          message: question
+        })
+
+      });
+
+      if (!response.ok) {
+        throw new Error("AI service unavailable");
+      }
+
+      const data = await response.json();
+
+      if (!data.reply) {
+        throw new Error("No response received");
+      }
+
+      addMessage(data.reply, "bot");
+
+      status.textContent = "Customer service is connected.";
+
+    } catch (error) {
+
+      addMessage(
+        "Sorry! Our AI customer service is not connected yet. " +
+        "Please contact weizvreon@gmail.com for assistance.",
+        "bot"
+      );
+
+      status.textContent = "AI service is currently unavailable.";
+
+    } finally {
+
+      sendButton.disabled = false;
+
+      input.focus();
+
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
